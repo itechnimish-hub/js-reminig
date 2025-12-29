@@ -1,0 +1,20 @@
+<button onclick="showURL()">Show URL Info</button>
+<button onclick="goGoogle()">Go Google</button>
+<button onclick="reloadPage()">Reload</button>
+
+<script>
+    function showURL() {
+        alert(`
+    URL: ${location.href}
+    Path: ${location.pathname}
+    `);
+    }
+
+    function goGoogle() {
+        location.assign("https://google.com");
+    }
+
+    function reloadPage() {
+        location.reload();
+    }
+</script>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cookie Demo</title>
+</head>
+
+<body>
+    <h2> Cookie Mini Project</h2>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <button onclick="saveName()">Save</button>
+    <button onclick="deleteName()">Delete</button>
+
+    <p id="output"></p>
+
+    <script>
+        function saveName() {
+            let name = document.getElementById("name").value;
+
+            document.cookie = `username=${name}; max-age=${60 * 60 * 24}; path=/`;
+            showName();
+        }
+
+        function showName() {
+            let user = getCookie("username");
+            document.getElementById("output").innerText =
+                user ? `Welcome back, ${user}!` : "No cookie found";
+        }
+
+        function deleteName() {
+            document.cookie = "username=; max-age=0; path=/";
+            showName();
+        }
+
+        function getCookie(name) {
+            let cookies = document.cookie.split("; ");
+            for (let c of cookies) {
+                let [key, value] = c.split("=");
+                if (key === name) return value;
+            }
+            return null;
+        }
+
+        showName();
+    </script>
+</body>
+
+</html>
